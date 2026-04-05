@@ -1,0 +1,35 @@
+body{
+            background-color: black;
+            color:white;
+            font-family:Arial;
+        }
+        .text-head{
+            color:white;
+            font-size:30px;
+            font-weight: bold;
+        }
+        .move-button{
+            background-color: transparent;
+            border: 3px solid white;
+            padding:30px;
+            border-radius:60px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        .move-icon{
+            height: 50px;
+        }
+        .result{
+            font-size:25px;
+            font-size: bold;
+        }
+        .score{
+            margin-top: 50px;
+        }
+        .reset-score{
+            background-color: white;
+            border: none;
+            font-size: 15px;
+            padding: 8px 15px;
+            cursor:pointer;
+        }

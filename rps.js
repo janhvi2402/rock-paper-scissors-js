@@ -11,6 +11,22 @@ const score = JSON.parse(localStorage.getItem("score")) || {
 //     }
 // }
 updateScoreElement();
+
+let isAutoPlaying=false;
+let intervalId;
+function autoplay(){
+  if(!isAutoPlaying){
+    intervalId=setInterval(function () {
+      const playmove = pickcompMove();
+      playermove(playmove);
+    }, 1000);
+    isAutoPlaying=true;
+  }
+  else{
+    clearInterval(intervalId);
+    isAutoPlaying=false;
+  }
+}
 function playermove(move) {
   let result = "";
   let compMove = pickcompMove();
@@ -52,7 +68,7 @@ function playermove(move) {
   updateScoreElement();
   document.querySelector(".js-result").innerHTML = `Result ${result}`;
   document.querySelector(".js-move").innerHTML =
-    `You <img src="${move}-emoji.png" alt="Rock" class="move-icon"> <img src="${compMove}-emoji.png" alt="Scissor" class="move-icon"> Computer`;
+    `You <img src="assets/${move}-emoji.png" alt="Rock" class="move-icon"> <img src="assets/${compMove}-emoji.png" alt="Scissor" class="move-icon"> Computer`;
 }
 function updateScoreElement() {
   document.querySelector(".js-score").innerHTML =

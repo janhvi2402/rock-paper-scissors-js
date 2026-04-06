@@ -27,6 +27,27 @@ function autoplay(){
     isAutoPlaying=false;
   }
 }
+document.querySelector(".js-rock-button").addEventListener('click',()=>{
+  playermove('rock');
+})
+document.querySelector(".js-scissors-button").addEventListener('click',()=>{
+  playermove('scissors');
+})
+document.querySelector(".js-paper-button").addEventListener('click',()=>{
+  playermove('paper');
+})
+document.body.addEventListener('keydown',(event)=>{
+  console.log(event.key);
+  if(event.key==='r'){
+    playermove('rock');
+  }
+  else if(event.key==='p'){
+    playermove('paper');
+  }
+  else{
+    playermove('scissors');
+  }
+})
 function playermove(move) {
   let result = "";
   let compMove = pickcompMove();
